@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pathfolio</title>
+  <script>
+    (function () {
+      var token = localStorage.getItem('pathfolio_token') || sessionStorage.getItem('pathfolio_token');
+      window.location.replace(token ? '/dashboard.html' : '/login.html');
+    })();
+  </script>
+</head>
+<body style="background:#080716;color:#fff;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;">
+  Redirecting to Pathfolio...
+</body>
+</html>

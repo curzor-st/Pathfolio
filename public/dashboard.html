@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfolio — Student Portfolio Dashboard</title>
+  <meta name="description" content="Personal portfolio dashboard to showcase projects, skills, achievements, resume, and credentials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎓</text></svg>" />
+</head>
+<body>
+  <!-- Full-Bleed Day/Night Study Background -->
+  <div class="scene-bg" aria-hidden="true"></div>
+  <div class="scene-overlay" aria-hidden="true"></div>
+
+  <div class="stage-wrap">
+    <!-- Top Floating Header (Search on Left, Notifications & Keep Going Menu on Right) -->
+    <header class="top-floating-bar">
+      <div class="top-left-cluster">
+        <button type="button" id="mobile-menu-btn" class="glass-icon-btn mobile-only" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <div class="search-pill-wrap">
+          <svg class="search-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="global-search-input" class="search-pill-input" placeholder="Search projects, skills, or anything..." autocomplete="off" />
+          <div id="search-dropdown" class="search-dropdown" hidden></div>
+        </div>
+      </div>
+
+      <div class="top-right-cluster">
+        <div class="notif-wrap">
+          <button type="button" id="notif-btn" class="glass-icon-btn" aria-label="Notifications">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span id="notif-dot" class="notif-dot" hidden></span>
+          </button>
+          <div id="notif-dropdown" class="popover-menu notif-menu" hidden></div>
+        </div>
+
+        <div class="user-menu-wrap">
+          <button type="button" id="user-menu-btn" class="keep-going-pill">
+            <span id="topbar-chip-label">Keep going</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="user-dropdown" class="popover-menu user-dropdown" hidden>
+            <div class="dropdown-user-info">
+              <div id="dropdown-fullname" class="dd-name">Saran Kumar</div>
+              <div id="dropdown-email" class="dd-email">saran@pathfolio.dev</div>
+            </div>
+            <div class="dd-sep"></div>
+            <button type="button" class="dd-item" data-action="profile">Edit Profile &amp; Photo</button>
+            <button type="button" class="dd-item" data-action="resume">View Resume</button>
+            <a href="/api-docs" target="_blank" class="dd-item">Swagger API Docs</a>
+            <div class="dd-sep"></div>
+            <button type="button" class="dd-item danger" data-action="logout">Sign Out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3-Column Glassmorphic Workspace -->
+    <div class="layout-3col">
+      <!-- LEFT FLOATING GLASS SIDEBAR -->
+      <aside class="glass-sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <a href="/dashboard.html" class="brand-lockup">
+            <div class="brand-p-mark" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                <path d="M7 22V6h8.5c3.6 0 6 2.1 6 5.4 0 3.3-2.4 5.5-6 5.5H11v5.1H7zm4-8.8h4.2c1.6 0 2.5-.8 2.5-1.9 0-1.1-.9-1.9-2.5-1.9H11v3.8z" fill="url(#pBrandGrad)"/>
+                <defs>
+                  <linearGradient id="pBrandGrad" x1="7" y1="6" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#a855f7"/>
+                    <stop offset="1" stop-color="#6366f1"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div>
+              <div class="brand-title">Pathfolio</div>
+              <div class="brand-sub">BUILD TODAY<br/>A BRIGHTER YOU</div>
+            </div>
+          </a>
+
+          <nav class="sidebar-nav" aria-label="Primary Navigation">
+            <button type="button" class="nav-item active" data-view="dashboard">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+              <span>Dashboard</span>
+            </button>
+            <button type="button" class="nav-item" data-view="projects">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              <span>Projects</span>
+            </button>
+            <button type="button" class="nav-item" data-view="skills">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20v-6"/><path d="M12 20V10"/><path d="M18 20V4"/></svg>
+              <span>Skills</span>
+            </button>
+            <button type="button" class="nav-item" data-view="achievements">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span>Achievements</span>
+            </button>
+            <button type="button" class="nav-item" data-view="resume">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Resume</span>
+            </button>
+            <button type="button" class="nav-item" data-view="contact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span>Contact</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+          <!-- Sun / Moon Theme Pill Toggle -->
+          <div class="theme-switch-pill-wrap">
+            <button type="button" id="theme-toggle-btn" class="theme-pill-box" role="switch" aria-checked="true" aria-label="Toggle dark and white theme">
+              <span class="theme-sun-icon" aria-hidden="true">☀</span>
+              <span class="theme-switch-knob"></span>
+              <span class="theme-moon-icon" aria-hidden="true">☾</span>
+            </button>
+          </div>
+
+          <div class="sidebar-motto">
+            Small Progress<br/>Brighter Tomorrows
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER GLASS PANEL -->
+      <main class="center-glass-panel">
+        <!-- VIEW: DASHBOARD -->
+        <section id="view-dashboard" class="view-section">
+          <div class="welcome-banner">
+            <img id="welcome-avatar-banner" src="/images/avatar-saran.jpg" alt="Profile Banner" class="welcome-banner-img" />
+            <div class="welcome-banner-scrim" aria-hidden="true"></div>
+            <div class="welcome-banner-left">
+              <h1 class="welcome-heading">Welcome back, <span id="hero-first-name" class="name-accent">Saran</span></h1>
+              <p class="welcome-sub">Your learning journey, beautifully organized.</p>
+            </div>
+            <blockquote class="welcome-quote welcome-banner-quote">
+              “Better skills.<br/>A brighter tomorrow.”
+            </blockquote>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="kpi-row">
+            <button type="button" class="kpi-card kpi-blue" data-goto="projects">
+              <div class="kpi-icon blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-label">Projects</div>
+                <div id="stat-projects-val" class="kpi-val">3</div>
+                <div id="stat-projects-delta" class="kpi-delta">+2 this month</div>
+              </div>
+            </button>
+
+            <button type="button" class="kpi-card kpi-indigo" data-goto="skills">
+              <div class="kpi-icon indigo">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 20v-6"/><path d="M12 20V10"/><path d="M18 20V4"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-label">Skills</div>
+                <div id="stat-skills-val" class="kpi-val">11</div>
+                <div id="stat-skills-delta" class="kpi-delta">+3 this month</div>
+              </div>
+            </button>
+
+            <button type="button" class="kpi-card kpi-purple" data-goto="achievements">
+              <div class="kpi-icon purple">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M9 13v8l3-2 3 2v-8"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-label">Certificates</div>
+                <div id="stat-certs-val" class="kpi-val">0</div>
+                <div id="stat-certs-delta" class="kpi-delta">Add certificates</div>
+              </div>
+            </button>
+
+            <button type="button" class="kpi-card kpi-cyan" data-goto="about">
+              <div class="kpi-icon cyan">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div class="kpi-body">
+                <div class="kpi-label">GPA</div>
+                <div id="stat-gpa-val" class="kpi-val">9.1</div>
+                <div id="stat-gpa-note" class="kpi-delta">Keep it up!</div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Featured Projects Section -->
+          <div class="section-block">
+            <div class="block-header">
+              <h2 class="block-title">Featured Projects</h2>
+              <button type="button" class="block-link" data-goto="projects">View all &rarr;</button>
+            </div>
+            <div id="featured-projects-grid" class="featured-grid"></div>
+          </div>
+
+          <!-- Bottom Row: My Skills + Quick Links -->
+          <div class="bottom-split">
+            <div class="inner-glass-box">
+              <div class="block-header">
+                <h2 class="block-title">My Skills</h2>
+                <button type="button" class="block-link" data-goto="skills">View all &rarr;</button>
+              </div>
+              <div id="my-skills-bars" class="skills-bars-list"></div>
+            </div>
+
+            <div class="inner-glass-box">
+              <div class="block-header">
+                <h2 class="block-title">Quick Links</h2>
+              </div>
+              <div class="quick-links-2x2">
+                <button type="button" class="ql-tile" id="ql-new-project">
+                  <span class="ql-tile-icon blue">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+                  </span>
+                  <span>
+                    <span class="ql-tile-title">New Project</span>
+                    <span class="ql-tile-sub">Start building</span>
+                  </span>
+                </button>
+                <button type="button" class="ql-tile" data-goto="resume">
+                  <span class="ql-tile-icon purple">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </span>
+                  <span>
+                    <span class="ql-tile-title">Update Resume</span>
+                    <span class="ql-tile-sub">Keep it fresh</span>
+                  </span>
+                </button>
+                <button type="button" class="ql-tile" data-goto="achievements">
+                  <span class="ql-tile-icon indigo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M9 13v8l3-2 3 2v-8"/></svg>
+                  </span>
+                  <span>
+                    <span class="ql-tile-title">Browse Certificates</span>
+                    <span class="ql-tile-sub">Show your progress</span>
+                  </span>
+                </button>
+                <button type="button" class="ql-tile" data-goto="contact">
+                  <span class="ql-tile-icon teal">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </span>
+                  <span>
+                    <span class="ql-tile-title">Contact Me</span>
+                    <span class="ql-tile-sub">Let's collaborate</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SUB-VIEWS (All inside center glass panel) -->
+        <section id="view-projects" class="view-section" hidden></section>
+        <section id="view-skills" class="view-section" hidden></section>
+        <section id="view-achievements" class="view-section" hidden></section>
+        <section id="view-resume" class="view-section" hidden></section>
+        <section id="view-contact" class="view-section" hidden></section>
+        <section id="view-about" class="view-section" hidden></section>
+      </main>
+
+      <!-- RIGHT FLOATING GLASS PROFILE CARD -->
+      <aside class="right-profile-card">
+        <div class="profile-avatar-ring">
+          <img id="right-avatar-img" src="/images/avatar-saran.jpg" alt="Profile Avatar" class="right-avatar-img" />
+          <button type="button" id="quick-change-avatar-btn" class="right-avatar-edit" title="Change profile picture" aria-label="Change profile picture">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </button>
+        </div>
+
+        <h2 id="right-full-name" class="right-name">Saran Kumar</h2>
+        <div id="right-headline" class="right-role">Computer Science Student</div>
+        <p id="right-bio" class="right-bio">Curious mind. Building a kinder, smarter future with technology. Always learning, always creating.</p>
+
+        <div class="right-meta-list">
+          <div class="right-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="right-location">Bengaluru, India</span>
+          </div>
+          <div class="right-meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span id="right-email">saran@pathfolio.dev</span>
+          </div>
+        </div>
+
+        <div class="social-row">
+          <a id="social-github" href="https://github.com" target="_blank" class="social-btn" aria-label="GitHub">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </a>
+          <a id="social-linkedin" href="https://linkedin.com" target="_blank" class="social-btn linkedin" aria-label="LinkedIn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <a id="social-web" href="#" target="_blank" class="social-btn globe" aria-label="Website">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </a>
+          <button type="button" id="right-edit-profile-btn" class="social-btn edit" title="Edit Profile & Photo" aria-label="Edit Profile">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+          </button>
+        </div>
+
+        <div class="right-quote-box">
+          “A better me<br/>creates a brighter tomorrow.”
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="dash-modal-overlay" class="modal-overlay" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dash-modal-title">
+      <div class="modal-head">
+        <h3 id="dash-modal-title">Details</h3>
+        <button type="button" id="dash-modal-close" class="modal-close-btn" aria-label="Close">&times;</button>
+      </div>
+      <div id="dash-modal-body" class="modal-body-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

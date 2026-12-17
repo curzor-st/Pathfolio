@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+.env
+.env.local
+coverage
+tests
+*.md
+!README.md
+.DS_Store
+Thumbs.db
+public/uploads/*
+!public/uploads/.gitkeep

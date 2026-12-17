@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pathfolio — Member Login</title>
+  <meta name="description" content="Sign in to Pathfolio to manage and showcase your student portfolio, skills, projects, and credentials." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/login.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>" />
+</head>
+<body>
+  <div class="login-backdrop" aria-hidden="true"></div>
+  <div class="login-vignette" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="top-bar">
+    <a href="/login.html" class="brand-logo" aria-label="Pathfolio Home">
+      <svg class="brand-icon-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="4" y="8" width="19" height="19" rx="4.5" stroke="#ffffff" stroke-width="2.4" fill="rgba(255,255,255,0.08)" />
+        <path d="M9 5.5C9 4.11929 10.1193 3 11.5 3H25.5C27.433 3 29 4.567 29 6.5V20.5C29 21.8807 27.8807 23 26.5 23" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+      </svg>
+      <span>Pathfolio</span>
+    </a>
+
+    <div class="top-right-cta">
+      <span id="auth-switch-prompt">New here?</span>
+      <button type="button" id="toggle-auth-mode-btn" class="link-lime">Create an account</button>
+    </div>
+  </header>
+
+  <!-- Main Right-Aligned Auth Area -->
+  <main class="auth-stage">
+    <section class="auth-panel" aria-labelledby="auth-heading">
+      <!-- SIGN IN VIEW (Exact Picture 1) -->
+      <div id="signin-view">
+        <div class="eyebrow">MEMBER LOGIN</div>
+        <h1 id="auth-heading" class="hero-title">Welcome back</h1>
+        <p class="hero-subtitle">Enter your details to access your account.</p>
+
+        <button type="button" id="google-auth-btn" class="btn-google">
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+          </svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="divider-row" role="separator">
+          <span class="divider-line"></span>
+          <span class="divider-text">or</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div id="login-error-banner" class="error-banner" role="alert" hidden></div>
+
+          <div class="field-group">
+            <label for="login-email" class="field-label">Email address</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              class="field-input"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="login-password" class="field-label">Password</label>
+              <button type="button" id="forgot-password-btn" class="forgot-link">Forgot password?</button>
+            </div>
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                class="field-input has-toggle"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" id="toggle-login-pw" class="pw-eye-btn" aria-label="Show password">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="remember-row">
+            <input type="checkbox" id="remember-me" class="remember-checkbox" checked />
+            <span class="remember-box" aria-hidden="true"></span>
+            <span class="remember-label">Keep me signed in</span>
+          </label>
+
+          <button type="submit" id="login-submit-btn" class="btn-primary-lime">
+            Sign in to your account
+          </button>
+        </form>
+      </div>
+
+      <!-- CREATE ACCOUNT VIEW (toggled via top-right "Create an account") -->
+      <div id="signup-view" hidden>
+        <div class="eyebrow">GET STARTED</div>
+        <h2 class="hero-title">Create your account</h2>
+        <p class="hero-subtitle">Build and showcase your verified Pathfolio.</p>
+
+        <form id="signup-form" novalidate>
+          <div id="signup-error-banner" class="error-banner" role="alert" hidden></div>
+
+          <div class="two-col">
+            <div class="field-group">
+              <label for="signup-first" class="field-label">First name</label>
+              <input type="text" id="signup-first" class="field-input" placeholder="Saran" required />
+            </div>
+            <div class="field-group">
+              <label for="signup-last" class="field-label">Last name</label>
+              <input type="text" id="signup-last" class="field-input" placeholder="Kumar" required />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="signup-email" class="field-label">Email address</label>
+            <input type="email" id="signup-email" class="field-input" placeholder="you@example.com" required />
+          </div>
+
+          <div class="two-col">
+            <div class="field-group">
+              <label for="signup-password" class="field-label">Password</label>
+              <input type="password" id="signup-password" class="field-input" placeholder="Min 8 chars, A-z, 0-9" required />
+            </div>
+            <div class="field-group">
+              <label for="signup-role" class="field-label">Account type</label>
+              <select id="signup-role" class="field-input">
+                <option value="student">Student</option>
+                <option value="recruiter">Recruiter</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="signup-submit-btn" class="btn-primary-lime">
+            Create Pathfolio account
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Footer -->
+  <footer class="bottom-bar">
+    <div class="footer-left">Trusted by 2,00,000+ happy residents</div>
+    <div class="footer-right">
+      <span>&copy; 2025 Pathfolio</span>
+      <button type="button" id="privacy-btn" class="footer-link">Privacy</button>
+      <span class="footer-sep">|</span>
+      <button type="button" id="help-btn" class="footer-link">Help</button>
+    </div>
+  </footer>
+
+  <!-- Modal (Google OAuth Picker / Forgot Password / Help / Privacy) -->
+  <div id="auth-modal-overlay" class="modal-overlay" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-header">
+        <h3 id="auth-modal-title">Modal</h3>
+        <button type="button" id="auth-modal-close" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="auth-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>
+
